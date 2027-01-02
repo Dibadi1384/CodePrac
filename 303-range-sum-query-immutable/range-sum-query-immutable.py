@@ -1,13 +1,16 @@
 class NumArray:
 
     def __init__(self, nums: list[int]):
-        self.nums=nums
+        self.summs=[0]
+        summ=0
+
+        for i,n in enumerate(nums):
+            summ+=n
+            self.summs.append(summ)
 
     def sumRange(self, left: int, right: int) -> int:
-        summ=0
-        for i in range(left, right+1):
-            summ+=self.nums[i]
-        return summ
+        
+        return self.summs[right+1]-self.summs[left]
 
         
 
